@@ -1,29 +1,27 @@
 using UnityEngine;
-public class NewEmptyCSharpScript;
 
-    
-} PlayerMonvement : MonoBehaviour;
-
-    
+public class PlayerMovement : MonoBehaviour
 {
-    public Float altura = 1,82f;
-    public Int edad = 18;
-    public String nombre= "william";
-    public Bool puedeVotar = true;
+    [SerializeField] private float _force = 5f;
+    [SerializeField] private float _speed = 5f;
+    [SerializeField] private float _mass = 1f;
 
-    public GameObject GameObject;
-    public Rigidbody2D Rigidbody2D;
-    public Collider2D Collider2D;
-    public SpriteRenderer spriterenderer;
-    public Transform transform;
+    private Rigidbody _rb;
+
+    private void Awake()
+    {
+        _rb = GetComponent<Rigidbody>();
+    }
+
+    private void FixedUpdate()
+    {
+        float h = Input.GetAxis("Horizontal");
+        float v = Input.GetAxis("Vertical");
+        Vector3 move = new Vector3(h, 0f, v) * _speed;
+
+        if (_rb != null)
+            _rb.AddForce(move * _force);
+        else
+            transform.Translate(move * Time.fixedDeltaTime, Space.World);
+    }
 }
-
-private Void start
-{
-    Debug.log("hola:"+ nombre +" tu edad es:"+ edad +" tu altura es:"+ altura); 
-    Rigidbody2D.simulated = false;
-    spriteRenderer.color = color.red;
-    transform.position = new Vector3(10f,0f,0f);
-    //llamo mi variable transform y le asigno un valor en x de 10 
-}
-
